@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Result</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="light">
+<div class="container">
+    <h2>Resume Analysis</h2>
+
+    <p><b>Job Role:</b> {{ result.job_role }}</p>
+    <p><b>ATS Score:</b> {{ result.ats_score }}%</p>
+
+    <canvas id="skillsChart" width="400" height="200"></canvas>
+
+    <h3>Skills Found</h3>
+    <div class="skills">
+        {% for skill in result.found_skills %}
+        <span class="skill-tag found">{{ skill }}</span>
+        {% endfor %}
+    </div>
+
+    <h3>Missing Skills</h3>
+    <div class="skills">
+        {% for skill, tip in zipped_missing %}
+        <span class="skill-tag missing">{{ skill }}</span>
+        <br>
+        <small><a href="{{ tip }}" target="_blank">{{ tip }}</a></small>
+        {% endfor %}
+    </div>
+
+    <a href="/" class="back-btn">Analyze Another Resume</a>
+</div>
+
+<script>
+const ctx = document.getElementById('skillsChart').getContext('2d');
+const chart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Found Skills', 'Missing Skills'],
+        datasets: [{
+            label: 'Skills Count',
+            data: [{{ result.found_count|safe }}, {{ result.missing_count|safe }}],
+            backgroundColor: ['#28a745','#dc3545']
+        }]
+    },
+    options: { responsive:true, plugins:{ legend:{display:false} } }
+});
+</script>
+</body>
+</html>

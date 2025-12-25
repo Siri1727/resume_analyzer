@@ -1,0 +1,38 @@
+body.light { background: linear-gradient(135deg, #1d2671, #c33764); color: #000; }
+body.dark { background: #121212; color: #fff; }
+
+.container {
+    width: 460px;
+    background: white;
+    padding: 30px;
+    margin: 70px auto;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    animation: fadeIn 0.8s ease;
+}
+body.dark .container { background: #1f1f1f; color: #fff; }
+
+@keyframes fadeIn { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);} }
+
+input, select, button { width: 100%; padding: 12px; margin: 10px 0; }
+button { background: linear-gradient(to right,#2575fc,#6a11cb); color:white; border:none; border-radius:10px; font-weight:bold; cursor:pointer; transition: transform 0.2s; }
+button:hover { transform: scale(1.03); }
+
+.file-name { font-size:14px; color:#555; }
+.loader { display:none; margin-top:15px; font-weight:bold; color:#6a11cb; }
+
+.skills { margin:10px 0; }
+.skill-tag { display:inline-block; padding:6px 12px; margin:5px; border-radius:20px; font-size:14px; }
+.found { background:#d4edda; color:#155724; }
+.missing { background:#f8d7da; color:#721c24; }
+
+.back-btn { display:inline-block; margin-top:15px; text-decoration:none; font-weight:bold; color:#6a11cb; }
+
+.toggle-container { text-align:center; margin:10px; }
+.switch { position: relative; display: inline-block; width:50px; height:24px; }
+.switch input { opacity:0; width:0; height:0; }
+.slider { position:absolute; cursor:pointer; top:0; left:0; right:0; bottom:0; background:#ccc; transition:.4s; border-radius:24px;}
+.slider:before { position:absolute; content:""; height:18px; width:18px; left:3px; bottom:3px; background:white; transition:.4s; border-radius:50%;}
+input:checked + .slider { background:#6a11cb;}
+input:checked + .slider:before { transform: translateX(26px);}
